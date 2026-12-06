@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- Welcome Header -->
+        <header>
+            <h1>Welcome back, Rachel!</h1>
+            <p>Here's your financial overview.</p>
+        </header>
+
+
+        <!-- Available Balance -->
+        <section class="balance-card">
+            <p>Available Balance</p>
+            <h2 id="balance">KSh 0.00</h2>
+        </section>
+
+
+        <!-- Income and Expenses Summary -->
+        <section class="summary-grid">
+
+            <div class="card">
+                <p>Total Income</p>
+                <h2 class="income" id="totalIncome">KSh 0.00</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Expenses</p>
+                <h2 class="expense" id="totalExpenses">KSh 0.00</h2>
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Content -->
+        <section class="dashboard-grid">
+
+            <!-- Monthly Expenses Chart -->
+            <div class="card expense-card">
+
+                <div class="section-heading">
+                    <h2>Monthly Expenses</h2>
+
+                    <select id="monthFilter">
+                        <option value="all">All Months</option>
+                    </select>
+                </div>
+
+                <div class="chart-container">
+
+                    <!-- Pie Chart -->
+                    <div
+                        class="pie-chart"
+                        id="expensePieChart"
+                        role="img"
+                        aria-label="Monthly expenses by category"
+                    ></div>
+
+                    <!-- Chart Legend -->
+                    <ul class="chart-legend">
+
+                        <li>
+                            <span class="legend-dot legend-housing"></span>
+                            Housing
+                        </li>
+
+                        <li>
+                            <span class="legend-dot legend-food"></span>
+                            Food
+                        </li>
+
+                        <li>
+                            <span class="legend-dot legend-transport"></span>
+                            Transport
+                        </li>
+
+                        <li>
+                            <span class="legend-dot legend-other"></span>
+                            Other
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <p id="chartMessage" class="chart-message">
+                    Your expense breakdown will appear here.
+                </p>
+
+            </div>
+
+
+            <!-- Recent Transactions -->
+            <div class="card transaction-card">
+
+                <h2>Recent Transactions</h2>
+
+                <ul id="transactionList" class="transaction-list">
+
+                    <li class="empty-message">
+                        No transactions yet.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- Add Transaction -->
+        <section class="add-transaction-section">
+
+            <button id="toggleFormBtn" type="button">
+                + Add Transaction
+            </button>
+
+            <form id="transactionForm" class="transaction-form" hidden>
+
+                <h2>Add a Transaction</h2>
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Groceries"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="amount">Amount (KSh)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+
+                    <select id="type" required>
+                        <option value="">Select type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Housing">Housing</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+
+                <button type="submit">Save Transaction</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
