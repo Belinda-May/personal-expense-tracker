@@ -14,12 +14,11 @@
 
         <!-- Welcome Header -->
         <header>
-            <h1>Welcome back, Rachel!</h1>
+            <h1>Welcome back, Bestie!</h1>
             <p>Here's your financial overview.</p>
         </header>
-
-
-        <!-- Available Balance -->
+        
+     <!-- Available Balance -->
         <section class="balance-card">
             <p>Available Balance</p>
             <h2 id="balance">KSh 0.00</h2>
@@ -59,12 +58,9 @@
                 <div class="chart-container">
 
                     <!-- Pie Chart -->
-                    <div
-                        class="pie-chart"
-                        id="expensePieChart"
-                        role="img"
-                        aria-label="Monthly expenses by category"
-                    ></div>
+                <div class="pie-chart">
+                     <canvas id="expensePieChart"></canvas>
+                </div>
 
                     <!-- Chart Legend -->
                     <ul class="chart-legend">
@@ -196,7 +192,8 @@
 
     </main>
 
-    <script type="module" src="js/app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script type="module" src="js/app.js"></script>
 
 </body>
 </html>
