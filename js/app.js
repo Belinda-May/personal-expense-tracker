@@ -1,3 +1,4 @@
+import { createExpenseChart } from "./chart.js";
 
 // 1. Select dashboard elements
 const balanceElement = document.getElementById("balance");
@@ -49,6 +50,7 @@ function displayTransactions() {
 function updateSummary() {
     let totalIncome = 0;
     let totalExpenses = 0;
+    createExpenseChart(transactions);
 
     transactions.forEach(function (transaction) {
         if (transaction.type === "income") {
