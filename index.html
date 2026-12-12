@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -26,12 +25,12 @@
         <section class="summary-grid">
 
             <div class="card">
-                <p>Total Income</p>
+                <p id="incomeLabel">Total Income</p>
                 <h2 class="income" id="totalIncome">KSh 0.00</h2>
             </div>
 
             <div class="card">
-                <p>Total Expenses</p>
+                <p id="expensesLabel">Total Expenses</p>
                 <h2 class="expense" id="totalExpenses">KSh 0.00</h2>
             </div>
 
@@ -42,11 +41,30 @@
             <div class="card expense-card">
 
                 <div class="section-heading">
-                    <h2>Monthly Expenses</h2>
+                    <h2>Expense Breakdown</h2>
 
-                    <select id="monthFilter">
-                        <option value="all">All Months</option>
+                    <select id="periodFilter">
+                        <option value="today">Today</option>
+                        <option value="yesterday">Yesterday</option>
+                        <option value="thisWeek">This Week</option>
+                        <option value="last7Days">Last 7 Days</option>
+                        <option value="thisMonth">This Month</option>
+                        <option value="lastMonth">Last Month</option>
+                        <option value="all" selected>All Time</option>
+                        <option value="custom">Custom Date Range</option>
                     </select>
+                </div>
+
+                <div id="customDateRange" class="custom-date-range" hidden>
+                    <div>
+                        <label for="startDate">From</label>
+                        <input type="date" id="startDate">
+                    </div>
+
+                    <div>
+                        <label for="endDate">To</label>
+                        <input type="date" id="endDate">
+                    </div>
                 </div>
 
                 <div class="chart-container">
@@ -139,24 +157,12 @@
 
                 <div class="form-group">
                     <label for="description">Description</label>
-                    <input
-                        type="text"
-                        id="description"
-                        placeholder="e.g. Groceries"
-                        required
-                    >
+                    <input type="text" id="description" placeholder="e.g. Groceries" required>
                 </div>
 
                 <div class="form-group">
                     <label for="amount">Amount (KSh)</label>
-                    <input
-                        type="number"
-                        id="amount"
-                        placeholder="Enter amount"
-                        min="0.01"
-                        step="0.01"
-                        required
-                    >
+                    <input type="number" id="amount" placeholder="Enter amount" min="0.01" step="0.01" required>
                 </div>
 
                 <div class="form-group">
@@ -204,4 +210,5 @@
     <script type="module" src="js/app.js"></script>
 
 </body>
+
 </html>
