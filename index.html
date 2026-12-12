@@ -1,10 +1,11 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Tracker</title>
+    <title>PesaTrack | Expense Tracker</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -12,20 +13,16 @@
 
     <main class="container">
 
-        <!-- Welcome Header -->
         <header>
             <h1>Welcome back, Bestie!</h1>
             <p>Here's your financial overview.</p>
         </header>
-        
-     <!-- Available Balance -->
+
         <section class="balance-card">
             <p>Available Balance</p>
             <h2 id="balance">KSh 0.00</h2>
         </section>
 
-
-        <!-- Income and Expenses Summary -->
         <section class="summary-grid">
 
             <div class="card">
@@ -40,11 +37,8 @@
 
         </section>
 
-
-        <!-- Dashboard Content -->
         <section class="dashboard-grid">
 
-            <!-- Monthly Expenses Chart -->
             <div class="card expense-card">
 
                 <div class="section-heading">
@@ -57,63 +51,82 @@
 
                 <div class="chart-container">
 
-<div class="pie-chart">
-    <canvas id="expensePieChart"></canvas>
-</div>
+                    <div class="pie-chart">
+                        <canvas id="expensePieChart"></canvas>
+                    </div>
 
-                    <!-- Chart Legend -->
-                    <ul class="chart-legend">
+                    <div class="category-breakdown">
 
-                        <li>
-                            <span class="legend-dot legend-housing"></span>
-                            Housing
-                        </li>
+                        <div class="category-item">
+                            <span class="category-color housing"></span>
+                            <span>Housing</span>
+                        </div>
 
-                        <li>
-                            <span class="legend-dot legend-food"></span>
-                            Food
-                        </li>
+                        <div class="category-item">
+                            <span class="category-color food"></span>
+                            <span>Food & Groceries</span>
+                        </div>
 
-                        <li>
-                            <span class="legend-dot legend-transport"></span>
-                            Transport
-                        </li>
+                        <div class="category-item">
+                            <span class="category-color transport"></span>
+                            <span>Transport</span>
+                        </div>
 
-                        <li>
-                            <span class="legend-dot legend-other"></span>
-                            Other
-                        </li>
+                        <div class="category-item">
+                            <span class="category-color utilities"></span>
+                            <span>Utilities</span>
+                        </div>
 
-                    </ul>
+                        <div class="category-item">
+                            <span class="category-color healthcare"></span>
+                            <span>Healthcare</span>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="category-color education"></span>
+                            <span>Education</span>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="category-color personal-care"></span>
+                            <span>Personal Care</span>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="category-color entertainment"></span>
+                            <span>Entertainment</span>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="category-color family"></span>
+                            <span>Family & Children</span>
+                        </div>
+
+                        <div class="category-item">
+                            <span class="category-color other"></span>
+                            <span>Other</span>
+                        </div>
+
+                    </div>
 
                 </div>
 
-                <p id="chartMessage" class="chart-message">
-                    Your expense breakdown will appear here.
-                </p>
-
             </div>
 
-
-            <!-- Recent Transactions -->
             <div class="card transaction-card">
 
                 <h2>Recent Transactions</h2>
 
                 <ul id="transactionList" class="transaction-list">
-
                     <li class="empty-message">
                         No transactions yet.
                     </li>
-
                 </ul>
 
             </div>
 
         </section>
 
-
-        <!-- Add Transaction -->
         <section class="add-transaction-section">
 
             <button id="toggleFormBtn" type="button">
@@ -134,7 +147,6 @@
                     >
                 </div>
 
-
                 <div class="form-group">
                     <label for="amount">Amount (KSh)</label>
                     <input
@@ -147,7 +159,6 @@
                     >
                 </div>
 
-
                 <div class="form-group">
                     <label for="type">Transaction Type</label>
 
@@ -158,30 +169,28 @@
                     </select>
                 </div>
 
-
                 <div class="form-group">
                     <label for="category">Category</label>
 
                     <select id="category" required>
-                        <option value="">Select category</option>
+                        <option value="">Select a category</option>
                         <option value="Housing">Housing</option>
-                        <option value="Food">Food</option>
+                        <option value="Food & Groceries">Food & Groceries</option>
                         <option value="Transport">Transport</option>
+                        <option value="Utilities">Utilities</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Education">Education</option>
+                        <option value="Personal Care">Personal Care</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Family & Children">Family & Children</option>
                         <option value="Other">Other</option>
                     </select>
                 </div>
 
-
                 <div class="form-group">
                     <label for="date">Date</label>
-
-                    <input
-                        type="date"
-                        id="date"
-                        required
-                    >
+                    <input type="date" id="date" required>
                 </div>
-
 
                 <button type="submit">Save Transaction</button>
 
@@ -191,8 +200,8 @@
 
     </main>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script type="module" src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/app.js"></script>
 
 </body>
 </html>
