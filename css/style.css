@@ -111,7 +111,32 @@ header p {
 
 
 /* =========================
-   5. DASHBOARD LAYOUT
+   5. SUMMARY CARDS
+========================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.summary-grid .card {
+    min-width: 0;
+}
+
+.summary-grid p {
+    font-size: 14px;
+}
+
+.summary-grid h2 {
+    margin: 8px 0 0;
+    font-size: 25px;
+}
+
+
+/* =========================
+   6. DASHBOARD LAYOUT
 ========================= */
 
 .dashboard-grid {
@@ -131,36 +156,126 @@ header p {
 
 
 /* =========================
-   6. MONTHLY EXPENSES
+   7. MONTHLY EXPENSES
 ========================= */
 
 .expense-card {
-    min-height: 330px;
+    min-height: 0;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
 }
 
 .expense-card select {
-    margin-bottom: 18px;
+    margin-bottom: 0;
+    max-width: 160px;
 }
+
+/* Chart above category list */
 
 .chart-container {
     width: 100%;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    gap: 18px;
     padding: 10px 0;
 }
 
 .pie-chart {
     width: 100%;
-    max-width: 420px;
-    height: 300px;
-    margin: 0 auto;
+    max-width: 300px;
+    height: 270px;
     position: relative;
+    margin: 0 auto;
+}
+
+.pie-chart canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Category legend */
+
+.category-breakdown {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.category-color {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+
+/* Category colours */
+
+.category-color.housing {
+    background: #70458F;
+}
+
+.category-color.food {
+    background: #9865B5;
+}
+
+.category-color.transport {
+    background: #C0A0DD;
+}
+
+.category-color.utilities {
+    background: #A64D79;
+}
+
+.category-color.healthcare {
+    background: #D47FA6;
+}
+
+.category-color.education {
+    background: #7895C7;
+}
+
+.category-color.personal-care {
+    background: #6FA6A0;
+}
+
+.category-color.entertainment {
+    background: #D6A65D;
+}
+
+.category-color.family {
+    background: #D98275;
+}
+
+.category-color.other {
+    background: #8585AD;
 }
 
 
 /* =========================
-   7. RECENT TRANSACTIONS
+   8. RECENT TRANSACTIONS
 ========================= */
 
 .transaction-card {
@@ -172,16 +287,47 @@ header p {
 }
 
 .transaction-list li {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
     padding: 13px 0;
     border-bottom: 1px solid var(--border);
 }
 
 .transaction-list li:last-child {
     border-bottom: none;
+}
+
+/* Transaction row alignment */
+
+.transaction-list li.transaction-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.transaction-item > div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.transaction-item strong {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.transaction-item small {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.transaction-item > span {
+    white-space: nowrap;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.transaction-item button {
+    white-space: nowrap;
 }
 
 .transaction-details {
@@ -207,9 +353,14 @@ header p {
     color: var(--deep-pink);
 }
 
+.empty-message {
+    color: var(--muted);
+    font-size: 14px;
+}
+
 
 /* =========================
-   8. BUTTONS
+   9. BUTTONS
 ========================= */
 
 button {
@@ -228,9 +379,25 @@ button:hover {
     background: var(--deep-pink);
 }
 
+.edit-btn,
+.delete-btn {
+    padding: 7px 11px;
+    font-size: 12px;
+}
+
+.delete-btn {
+    background: #FCE8F0;
+    color: #B64D79;
+}
+
+.delete-btn:hover {
+    background: #F4B8D0;
+    color: var(--text);
+}
+
 
 /* =========================
-   9. TRANSACTION FORM
+   10. TRANSACTION FORM
 ========================= */
 
 .transaction-form {
@@ -268,7 +435,23 @@ select:focus {
 
 
 /* =========================
-   10. RESPONSIVE DESIGN
+   11. TABLET RESPONSIVENESS
+========================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-card {
+        min-height: auto;
+    }
+}
+
+
+/* =========================
+   12. MOBILE RESPONSIVENESS
 ========================= */
 
 @media (max-width: 700px) {
@@ -279,10 +462,6 @@ select:focus {
 
     h1 {
         font-size: 24px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: 1fr;
     }
 
     .balance-card {
@@ -297,11 +476,47 @@ select:focus {
         padding: 19px;
     }
 
-    .pie-chart {
-        height: 280px;
+    .summary-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
     }
 
-    .transaction-list li {
+    .summary-grid h2 {
+        font-size: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .section-heading {
         flex-wrap: wrap;
     }
+
+    .pie-chart {
+        max-width: 280px;
+        height: 250px;
+    }
+
+    .category-breakdown {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Transaction rows on phones */
+
+    .transaction-list li.transaction-item {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 8px;
+    }
+
+    .transaction-item > span {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .transaction-item button {
+        grid-row: 2;
+    }
+
+    .transaction-item strong {
+        overflow-wrap: anywhere;
+    }
+
 }
