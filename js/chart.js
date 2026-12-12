@@ -15,6 +15,19 @@ function createExpenseChart(transactions) {
         "Other"
     ];
 
+    const colors = [
+        "#70458F",
+        "#9865B5",
+        "#C0A0DD",
+        "#A64D79",
+        "#D47FA6",
+        "#7895C7",
+        "#6FA6A0",
+        "#D6A65D",
+        "#D98275",
+        "#8585AD"
+    ];
+
     const categoryTotals = categories.map(function (category) {
         return transactions
             .filter(function (transaction) {
@@ -22,7 +35,7 @@ function createExpenseChart(transactions) {
                     transaction.category === category;
             })
             .reduce(function (total, transaction) {
-                return total + transaction.amount;
+                return total + Number(transaction.amount);
             }, 0);
     });
 
@@ -40,20 +53,7 @@ function createExpenseChart(transactions) {
 
             datasets: [{
                 data: categoryTotals,
-
-                backgroundColor: [
-                    "#70458F",
-                    "#9865B5",
-                    "#C0A0DD",
-                    "#A64D79",
-                    "#D47FA6",
-                    "#7895C7",
-                    "#6FA6A0",
-                    "#D6A65D",
-                    "#D98275",
-                    "#8585AD"
-                ],
-
+                backgroundColor: colors,
                 borderWidth: 2,
                 borderColor: "#FFFFFF",
                 hoverOffset: 8
@@ -63,11 +63,19 @@ function createExpenseChart(transactions) {
         options: {
             responsive: true,
             maintainAspectRatio: false,
-
+            cutout: "60%",
 
             plugins: {
                 legend: {
                     display: false
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return `${context.label}: KSh ${context.parsed.toLocaleString()}`;
+                        }
+                    }
                 }
             }
         }
