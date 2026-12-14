@@ -1,554 +1,269 @@
-
-/* =========================
-   1. COLOURS
-========================= */
-
+/* ---------- Theme ---------- */
 :root {
-    --background: #FCF9FD;
-    --white: #FFFFFF;
+    --bg: #FAF5FF;
+    --surface: #FFFFFF;
+    --border: #F3E8FF;
+    --input-border: #E3D5FA;
+    --text: #3B2A5C;
+    --muted: #7A6A94;
+    --heading: #5B3E96;
+    --primary: #7C4DDB;
+    --primary-dark: #6B3FC4;
+    --income: #6D4AC9;
+    --expense: #B83280;
+    --savings: #A63EB5;
 
-    --pink: #F4B8D0;
-    --light-pink: #FCE8F0;
-    --deep-pink: #D978A3;
-
-    --purple: #B9A3E3;
-    --light-purple: #F0EAF9;
-    --deep-purple: #8065B5;
-
-    --text: #383044;
-    --muted: #92899C;
-    --border: #EEE8F1;
-
-    --shadow: 0 4px 18px rgba(76, 48, 91, 0.06);
+    /* Category colours: purples -> pinks. Reuse these in js/app.js */
+    --housing: #7A5AC8;
+    --food: #9276DB;
+    --transport: #AB96EA;
+    --utilities: #C4B5F3;
+    --healthcare: #D9CFF8;
+    --education: #C45A9B;
+    --personal-care: #DB7DB4;
+    --entertainment: #E99AC8;
+    --family: #F3B8DA;
+    --other: #F9D3EA;
 }
 
-
-/* =========================
-   2. GENERAL STYLING
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--background);
+    margin: 0;
+    background: var(--bg);
     color: var(--text);
-    line-height: 1.6;
-    padding: 35px 20px;
+    font-family: "DM Sans", system-ui, sans-serif;
+    line-height: 1.5;
 }
 
 .container {
-    width: 100%;
-    max-width: 1050px;
+    max-width: 1080px;
     margin: 0 auto;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
 
-h1, h2, h3 {
-    line-height: 1.3;
+h1, h2, p { margin: 0; }
+
+h1 { font-size: 2rem; font-weight: 700; color: var(--heading); }
+h2 { font-size: 1.125rem; font-weight: 700; color: var(--heading); }
+
+.page-header p { margin-top: 4px; color: var(--muted); font-size: 1rem; }
+
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid #C026D3; outline-offset: 2px; }
+
+/* ---------- Cards ---------- */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
 }
 
-h1 {
-    font-size: 28px;
-    font-weight: 700;
-}
-
-h2 {
-    font-size: 19px;
-    margin-bottom: 18px;
-}
-
-p {
-    color: var(--muted);
-}
-
-
-/* =========================
-   3. HEADER
-========================= */
-
-header {
-    margin-bottom: 30px;
-}
-
-header p {
-    margin-top: 5px;
-    font-size: 14px;
-}
-
-
-/* =========================
-   4. BALANCE CARD
-========================= */
-
-.balance-card {
-    background: linear-gradient(
-        120deg,
-        #FCE8F0,
-        #F0EAF9
-    );
-
-    border: 1px solid #F3E2EE;
-    border-radius: 18px;
-    padding: 26px 30px;
-    margin-bottom: 25px;
-    box-shadow: var(--shadow);
-}
-
-.balance-card p {
-    color: #75677F;
-    font-size: 14px;
-}
-
-.balance-card h2 {
-    font-size: 34px;
-    margin: 8px 0 0;
-    color: var(--text);
-}
-
-
-/* =========================
-   5. SUMMARY CARDS
-========================= */
-
+/* ---------- Summary ---------- */
 .summary-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 22px;
-    margin-bottom: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
 }
 
-.summary-grid .card {
-    min-width: 0;
+.summary-grid .card { padding: 20px 24px; }
+.summary-grid p { font-size: 0.875rem; color: var(--muted); }
+.summary-grid h2 { margin-top: 6px; font-size: 1.875rem; }
+
+.income { color: var(--income) !important; }
+.expense { color: var(--expense) !important; }
+.savings { color: var(--savings) !important; }
+
+.balance-card {
+    background: linear-gradient(135deg, #8B5CF6, #DB2777);
+    border: none;
 }
+.balance-card p { color: #FCE7F3 !important; }
+.balance-card h2 { color: #FFFFFF; }
 
-.summary-grid p {
-    font-size: 14px;
-}
-
-.summary-grid h2 {
-    margin: 8px 0 0;
-    font-size: 25px;
-}
-
-
-/* =========================
-   6. DASHBOARD LAYOUT
-========================= */
-
+/* ---------- Dashboard (chart + transactions) ---------- */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px;
-    margin-bottom: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 16px;
+    align-items: stretch;
 }
 
-.card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 24px;
-    box-shadow: var(--shadow);
-}
-
-
-/* =========================
-   7. MONTHLY EXPENSES
-========================= */
-
-.expense-card {
-    min-height: 0;
-}
+.expense-card { display: flex; flex-direction: column; }
+.expense-card .chart-container { flex: 1; }
 
 .section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
 }
 
-.section-heading h2 {
-    margin-bottom: 0;
+/* ---------- Form controls ---------- */
+input, select, button { font-family: inherit; font-size: 0.9375rem; }
+
+input, select {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    max-width: 100%;
 }
 
-.expense-card select {
-    margin-bottom: 0;
-    max-width: 160px;
-}
+label { font-size: 0.875rem; color: var(--heading); }
 
-/* Period filter and custom date range */
-
-.section-heading select {
-    width: auto;
-    min-width: 145px;
+.btn-primary {
+    height: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--primary);
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
 }
+.btn-primary:hover { background: var(--primary-dark); }
 
 .custom-date-range {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 10px 0 15px;
-}
-
-.custom-date-range[hidden] {
-    display: none;
-}
-
-.custom-date-range label {
-    margin-bottom: 5px;
-}
-
-.custom-date-range input {
-    width: 100%;
-}
-
-@media (max-width: 500px) {
-    .custom-date-range {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* Chart above category list */
-
-.chart-container {
-    width: 100%;
     display: flex;
-    flex-direction: column;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+.custom-date-range div { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Doughnut chart ---------- */
+.chart-container {
+    display: flex;
     align-items: center;
-    gap: 18px;
-    padding: 10px 0;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
 }
 
-.pie-chart {
-    width: 100%;
-    max-width: 300px;
-    height: 270px;
-    position: relative;
-    margin: 0 auto;
-}
-
-.pie-chart canvas {
-    display: block;
-    width: 100% !important;
-    height: 100% !important;
-}
-
-/* Category legend */
+.pie-chart { width: 220px; height: 220px; }
+.pie-chart canvas { max-width: 100%; }
 
 .category-breakdown {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9375rem;
 }
 
-.category-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    line-height: 1.4;
-}
+.category-item { display: flex; align-items: center; gap: 10px; }
 
 .category-color {
-    display: inline-block;
-    width: 12px;
-    height: 12px;
-    border-radius: 3px;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
     flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(91, 62, 150, 0.12);
 }
 
+.housing { background: var(--housing); }
+.food { background: var(--food); }
+.transport { background: var(--transport); }
+.utilities { background: var(--utilities); }
+.healthcare { background: var(--healthcare); }
+.education { background: var(--education); }
+.personal-care { background: var(--personal-care); }
+.entertainment { background: var(--entertainment); }
+.family { background: var(--family); }
+.other { background: var(--other); }
 
-/* Category colours */
+/* ---------- Transactions ---------- */
+.transaction-controls { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
+.search-control input { width: 100%; }
+.filter-controls { display: flex; gap: 12px; flex-wrap: wrap; }
+.filter-controls select { flex: 1; min-width: 130px; }
 
-.category-color.housing {
-    background: #70458F;
-}
-
-.category-color.food {
-    background: #9865B5;
-}
-
-.category-color.transport {
-    background: #C0A0DD;
-}
-
-.category-color.utilities {
-    background: #A64D79;
-}
-
-.category-color.healthcare {
-    background: #D47FA6;
-}
-
-.category-color.education {
-    background: #7895C7;
-}
-
-.category-color.personal-care {
-    background: #6FA6A0;
-}
-
-.category-color.entertainment {
-    background: #D6A65D;
-}
-
-.category-color.family {
-    background: #D98275;
-}
-
-.category-color.other {
-    background: #8585AD;
-}
-
-
-/* =========================
-   8. RECENT TRANSACTIONS
-========================= */
-
-.transaction-card {
-    min-height: 330px;
-}
-
-.transaction-list {
-    list-style: none;
-}
+.transaction-list { list-style: none; margin: 0; padding: 0; }
 
 .transaction-list li {
-    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
     border-bottom: 1px solid var(--border);
 }
+.transaction-list li:last-child { border-bottom: 0; }
 
-.transaction-list li:last-child {
-    border-bottom: none;
-}
-
-/* Transaction row alignment */
-
-.transaction-list li.transaction-item {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
-    align-items: center;
-    gap: 10px;
-}
-
-.transaction-item > div {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-}
-
-.transaction-item strong {
-    font-size: 15px;
-    overflow-wrap: anywhere;
-}
-
-.transaction-item small {
-    font-size: 12px;
-    color: var(--muted);
-}
-
-.transaction-item > span {
-    white-space: nowrap;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.transaction-item button {
-    white-space: nowrap;
-}
-
-.transaction-details {
-    display: flex;
-    flex-direction: column;
-}
-
-.transaction-details span {
-    font-size: 13px;
-    color: var(--muted);
-}
-
-.transaction-amount {
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.income {
-    color: #639B79;
-}
-
-.expense {
-    color: var(--deep-pink);
-}
-
-.empty-message {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-
-/* =========================
-   9. BUTTONS
-========================= */
-
-button {
-    border: none;
-    border-radius: 10px;
-    padding: 11px 18px;
-    background: var(--deep-purple);
-    color: var(--white);
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease;
-}
-
-button:hover {
-    background: var(--deep-pink);
-}
-
-.edit-btn,
-.delete-btn {
-    padding: 7px 11px;
-    font-size: 12px;
-}
-
-.delete-btn {
-    background: #FCE8F0;
-    color: #B64D79;
-}
-
-.delete-btn:hover {
-    background: #F4B8D0;
-    color: var(--text);
-}
-
-
-/* =========================
-   10. TRANSACTION FORM
-========================= */
+/* ---------- Add transaction ---------- */
+.add-transaction-section { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 
 .transaction-form {
-    margin-top: 22px;
-}
-
-.form-group {
-    margin-bottom: 15px;
-}
-
-label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-input,
-select {
     width: 100%;
-    padding: 11px 12px;
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    background: var(--white);
-    color: var(--text);
-    font-size: 14px;
-    outline: none;
+    max-width: 560px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-input:focus,
-select:focus {
-    border-color: var(--purple);
-    box-shadow: 0 0 0 3px var(--light-purple);
+.form-row { display: flex; gap: 14px; flex-wrap: wrap; }
+.form-row .form-group { flex: 1; min-width: 160px; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+    .container { padding: 24px 16px; }
+    h1 { font-size: 1.625rem; }
 }
 
+/* ---------- Transaction rows (created by js/app.js) ---------- */
+.transaction-details { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.transaction-details small { color: var(--muted); }
 
-/* =========================
-   11. TABLET RESPONSIVENESS
-========================= */
+.transaction-amount { font-weight: 700; white-space: nowrap; }
 
-@media (max-width: 900px) {
+.transaction-actions { display: flex; gap: 8px; }
 
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .expense-card {
-        min-height: auto;
-    }
+.edit-btn, .delete-btn {
+    height: 32px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
 }
+.edit-btn { background: #F1ECFD; color: var(--heading); }
+.edit-btn:hover { background: #E6DDFB; }
+.delete-btn { background: #FCE9F3; color: var(--expense); }
+.delete-btn:hover { background: #F8D9EA; }
 
+.toggle-list-btn {
+    margin-top: 12px;
+    width: 100%;
+    height: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: #F1ECFD;
+    color: var(--heading);
+    font-weight: 700;
+    cursor: pointer;
+}
+.toggle-list-btn:hover { background: #E6DDFB; }
 
-/* =========================
-   12. MOBILE RESPONSIVENESS
-========================= */
+.empty-message { color: var(--muted); justify-content: center; }
 
-@media (max-width: 700px) {
-
-    body {
-        padding: 22px 14px;
-    }
-
-    h1 {
-        font-size: 24px;
-    }
-
-    .balance-card {
-        padding: 22px;
-    }
-
-    .balance-card h2 {
-        font-size: 29px;
-    }
-
-    .card {
-        padding: 19px;
-    }
-
-    .summary-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-    }
-
-    .summary-grid h2 {
-        font-size: 20px;
-        overflow-wrap: anywhere;
-    }
-
-    .section-heading {
-        flex-wrap: wrap;
-    }
-
-    .pie-chart {
-        max-width: 280px;
-        height: 250px;
-    }
-
-    .category-breakdown {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    /* Transaction rows on phones */
-
-    .transaction-list li.transaction-item {
-        grid-template-columns: minmax(0, 1fr) auto auto;
-        gap: 8px;
-    }
-
-    .transaction-item > span {
-        grid-column: 1;
-        grid-row: 2;
-    }
-
-    .transaction-item button {
-        grid-row: 2;
-    }
-
-    .transaction-item strong {
-        overflow-wrap: anywhere;
-    }
-
+@media (max-width: 480px) {
+    .transaction-list li { flex-wrap: wrap; }
+    .transaction-details { flex-basis: 100%; }
 }
