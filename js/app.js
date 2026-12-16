@@ -1,4 +1,13 @@
 import { createExpenseChart } from "./chart.js";
+import {
+    getLocalDateString,
+    filterByPeriod,
+    filterTransactions,
+    sortTransactions,
+    calculateTotals,
+    formatMoney,
+    validateTransaction
+} from "./Calculations.js";
 
 // 1. Dashboard elements
 const balanceElement = document.getElementById("balance");
@@ -30,8 +39,36 @@ const typeInput = document.getElementById("type");
 const categoryInput = document.getElementById("category");
 const dateInput = document.getElementById("date");
 
-// 4. Load saved transactions
-let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+const formInputs = {
+    description: descriptionInput,
+    amount: amountInput,
+    type: typeInput,
+    category: categoryInput,
+    date: dateInput
+};
+
+// 4. Load saved transactions safely
+function loadTransactions() {
+    try {
+        const savedTransactions = localStorage.getItem("transactions");
+
+        // Empty or corrupted entry: clear it and start fresh
+        if (!savedTransactions || savedTransactions === "undefined") {
+            localStorage.removeItem("transactions");
+            return [];
+        }
+
+        const parsedTransactions = JSON.parse(savedTransactions);
+
+        return Array.isArray(parsedTransactions) ? parsedTransactions : [];
+    } catch (error) {
+        console.error("Could not load saved transactions:", error);
+        localStorage.removeItem("transactions");
+        return [];
+    }
+}
+
+let transactions = loadTransactions();
 let editingTransactionId = null;
 
 // Only the most recent transactions are shown until "Show all" is clicked
@@ -51,139 +88,44 @@ toggleListBtn.addEventListener("click", function () {
 });
 
 // 5. Save transactions
-function saveTransactions() {
-    localStorage.setItem("transactions", JSON.stringify(transactions));
-}
-
-function formatMoney(value) {
-    return `KSh ${Number(value).toLocaleString(undefined, { maximumFractionDigits: 2 })}`;
-}
-
-// 6. Date helpers
-function getLocalDateString(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-
-    return `${year}-${month}-${day}`;
-}
-
-function getDateRange(period) {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const start = new Date(today);
-    const end = new Date(today);
-
-    switch (period) {
-        case "today":
-            break;
-
-        case "yesterday":
-            start.setDate(start.getDate() - 1);
-            end.setDate(end.getDate() - 1);
-            break;
-
-        case "thisWeek": {
-            const day = today.getDay();
-            const daysSinceMonday = (day + 6) % 7;
-
-            start.setDate(start.getDate() - daysSinceMonday);
-            break;
-        }
-
-        case "last7Days":
-            start.setDate(start.getDate() - 6);
-            break;
-
-        case "thisMonth":
-            start.setDate(1);
-            break;
-
-        case "lastMonth":
-            start.setDate(1);
-            start.setMonth(start.getMonth() - 1);
-            end.setDate(0);
-            break;
-
-        default:
-            return null;
+function saveTransactions(updatedTransactions) {
+    // Never save anything that isn't a list
+    if (!Array.isArray(updatedTransactions)) {
+        console.error("saveTransactions needs an array, got:", updatedTransactions);
+        return false;
     }
 
-    return {
-        start: getLocalDateString(start),
-        end: getLocalDateString(end)
-    };
+    try {
+        localStorage.setItem("transactions", JSON.stringify(updatedTransactions));
+        return true;
+    } catch (error) {
+        console.error("Could not save transactions:", error);
+        alert("Your transactions could not be saved. Your browser storage may be unavailable or full.");
+        return false;
+    }
 }
 
-// 7. Filter transactions by selected period (used for the cards and the chart)
+// 6. Filtering used by the dashboard
 function getFilteredTransactions() {
-    const period = periodFilter.value;
-
-    if (period === "all") {
-        return [...transactions];
-    }
-
-    let range;
-
-    if (period === "custom") {
-        const start = startDateInput.value;
-        const end = endDateInput.value;
-
-        if (!start || !end || start > end) {
-            return [];
-        }
-
-        range = { start, end };
-    } else {
-        range = getDateRange(period);
-    }
-
-    if (!range) return [];
-
-    return transactions.filter(function (transaction) {
-        return transaction.date >= range.start &&
-            transaction.date <= range.end;
-    });
+    return filterByPeriod(
+        transactions,
+        periodFilter.value,
+        startDateInput.value,
+        endDateInput.value
+    );
 }
 
-// 8. Extra filters for the list only: search, category, type, sort
 function getListTransactions(periodTransactions) {
-    const query = searchInput.value.trim().toLowerCase();
-
-    let result = periodTransactions.filter(function (transaction) {
-        const matchesSearch =
-            transaction.description.toLowerCase().includes(query) ||
-            transaction.category.toLowerCase().includes(query);
-
-        const matchesCategory =
-            categoryFilter.value === "all" ||
-            transaction.category === categoryFilter.value;
-
-        const matchesType =
-            typeFilter.value === "all" ||
-            transaction.type === typeFilter.value;
-
-        return matchesSearch && matchesCategory && matchesType;
+    const filtered = filterTransactions(periodTransactions, {
+        query: searchInput.value,
+        category: categoryFilter.value,
+        type: typeFilter.value
     });
 
-    result.sort(function (a, b) {
-        switch (sortFilter.value) {
-            case "oldest":
-                return a.date.localeCompare(b.date) || a.id - b.id;
-            case "highest":
-                return b.amount - a.amount;
-            case "lowest":
-                return a.amount - b.amount;
-            default: // newest
-                return b.date.localeCompare(a.date) || b.id - a.id;
-        }
-    });
-
-    return result;
+    return sortTransactions(filtered, sortFilter.value);
 }
 
-// 9. Update the period labels
+// 7. Update the period labels
 function updatePeriodLabels() {
     const periodNames = {
         today: "Today's",
@@ -203,7 +145,7 @@ function updatePeriodLabels() {
     if (savingsLabel) savingsLabel.textContent = `${name} Savings`;
 }
 
-// 10. Open and close transaction form
+// 8. Open and close transaction form
 function openForm() {
     transactionForm.hidden = false;
     toggleFormBtn.textContent = "Cancel";
@@ -219,7 +161,7 @@ function closeForm() {
     toggleFormBtn.setAttribute("aria-expanded", "false");
 }
 
-// 11. Display transactions
+// 9. Display transactions
 function displayTransactions(listTransactions) {
     transactionList.innerHTML = "";
 
@@ -295,11 +237,15 @@ function displayTransactions(listTransactions) {
         deleteButton.classList.add("delete-btn");
 
         deleteButton.addEventListener("click", function () {
-            transactions = transactions.filter(function (item) {
+            const updatedTransactions = transactions.filter(function (item) {
                 return item.id !== transaction.id;
             });
 
-            saveTransactions();
+            if (!saveTransactions(updatedTransactions)) {
+                return;
+            }
+
+            transactions = updatedTransactions;
             refreshDashboard();
         });
 
@@ -314,44 +260,18 @@ function displayTransactions(listTransactions) {
     });
 }
 
-// 12. Update summaries
+// 10. Update summaries
 function updateSummary(periodTransactions) {
-    let periodIncome = 0;
-    let periodExpenses = 0;
-    let periodSavings = 0;
+    const period = calculateTotals(periodTransactions);
+    const lifetime = calculateTotals(transactions);
 
-    let lifetimeIncome = 0;
-    let lifetimeExpenses = 0;
-    let lifetimeSavings = 0;
-
-    // Selected-period totals
-    periodTransactions.forEach(function (transaction) {
-        const amount = Number(transaction.amount);
-
-        if (transaction.type === "income") periodIncome += amount;
-        else if (transaction.type === "expense") periodExpenses += amount;
-        else if (transaction.type === "savings") periodSavings += amount;
-    });
-
-    // Lifetime totals (for the balance)
-    transactions.forEach(function (transaction) {
-        const amount = Number(transaction.amount);
-
-        if (transaction.type === "income") lifetimeIncome += amount;
-        else if (transaction.type === "expense") lifetimeExpenses += amount;
-        else if (transaction.type === "savings") lifetimeSavings += amount;
-    });
-
-    // Available balance = income - expenses - money set aside as savings
-    const lifetimeBalance = lifetimeIncome - lifetimeExpenses - lifetimeSavings;
-
-    balanceElement.textContent = formatMoney(lifetimeBalance);
-    incomeElement.textContent = formatMoney(periodIncome);
-    expensesElement.textContent = formatMoney(periodExpenses);
-    if (savingsElement) savingsElement.textContent = formatMoney(periodSavings);
+    balanceElement.textContent = formatMoney(lifetime.balance);
+    incomeElement.textContent = formatMoney(period.income);
+    expensesElement.textContent = formatMoney(period.expenses);
+    if (savingsElement) savingsElement.textContent = formatMoney(period.savings);
 }
 
-// 13. Refresh the complete dashboard
+// 11. Refresh the complete dashboard
 function refreshDashboard() {
     const periodTransactions = getFilteredTransactions();
 
@@ -361,14 +281,14 @@ function refreshDashboard() {
     createExpenseChart(periodTransactions);
 }
 
-// 14. Period filter events
+// 12. Period filter events
 periodFilter.addEventListener("change", function () {
     showAllTransactions = false;
     customDateRange.hidden = periodFilter.value !== "custom";
     refreshDashboard();
 });
 
-// 15. Custom date range events
+// 13. Custom date range events
 startDateInput.addEventListener("change", function () {
     if (startDateInput.value) {
         endDateInput.min = startDateInput.value;
@@ -379,7 +299,7 @@ startDateInput.addEventListener("change", function () {
 
 endDateInput.addEventListener("change", refreshDashboard);
 
-// 16. Search, category, type and sort events
+// 14. Search, category, type and sort events
 [searchInput, categoryFilter, typeFilter, sortFilter].forEach(function (control) {
     control.addEventListener(control === searchInput ? "input" : "change", function () {
         showAllTransactions = false;
@@ -387,7 +307,7 @@ endDateInput.addEventListener("change", refreshDashboard);
     });
 });
 
-// 17. Add and edit form toggle
+// 15. Add and edit form toggle
 toggleFormBtn.addEventListener("click", function () {
     if (transactionForm.hidden) {
         openForm();
@@ -396,12 +316,11 @@ toggleFormBtn.addEventListener("click", function () {
     }
 });
 
-// 18. Add or update a transaction
+// 16. Add or update a transaction
 transactionForm.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const transaction = {
-        id: editingTransactionId || Date.now(),
+    const formValues = {
         description: descriptionInput.value.trim(),
         amount: Number(amountInput.value),
         type: typeInput.value,
@@ -409,21 +328,39 @@ transactionForm.addEventListener("submit", function (event) {
         date: dateInput.value
     };
 
-    if (editingTransactionId !== null) {
-        transactions = transactions.map(function (item) {
-            return item.id === editingTransactionId ? transaction : item;
-        });
-    } else {
-        transactions.push(transaction);
+    const result = validateTransaction(formValues);
+
+    if (!result.valid) {
+        alert(result.message);
+        formInputs[result.field].focus();
+        return;
     }
 
-    saveTransactions();
+    const transaction = {
+        id: editingTransactionId ?? Date.now(),
+        ...formValues
+    };
+
+    // Prepare an updated copy of the transactions
+    const updatedTransactions = editingTransactionId !== null
+        ? transactions.map(function (item) {
+            return item.id === editingTransactionId ? transaction : item;
+        })
+        : [...transactions, transaction];
+
+    // Save before updating the app
+    if (!saveTransactions(updatedTransactions)) {
+        return;
+    }
+
+    transactions = updatedTransactions;
+
     closeForm();
     refreshDashboard();
 });
 
-// 19. Set today's date as the default transaction date
+// 17. Set today's date as the default transaction date
 dateInput.value = getLocalDateString(new Date());
 
-// 20. Initial dashboard display
+// 18. Initial dashboard display
 refreshDashboard();
