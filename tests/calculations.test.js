@@ -9,7 +9,7 @@ import {
     calculateTotals,
     groupExpensesByCategory,
     validateTransaction
-} from "./calculations.js";
+} from "../js/calculations.js";
 
 // Wednesday 16 December 2026 (months are 0-based in JavaScript)
 const NOW = new Date(2026, 11, 16);

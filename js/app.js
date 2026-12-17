@@ -7,7 +7,7 @@ import {
     calculateTotals,
     formatMoney,
     validateTransaction
-} from "./Calculations.js";
+} from "./calculations.js";
 
 // 1. Dashboard elements
 const balanceElement = document.getElementById("balance");
